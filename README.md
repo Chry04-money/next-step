@@ -1,6 +1,6 @@
-# Piazza Mercati
+# Next-Step
 
-Sito di Piazza Mercati, pubblicato gratis con GitHub Pages.
+Sito di Next-Step, pubblicato gratis con GitHub Pages.
 
 - **Crypto in diretta** dal browser (Binance, dati pubblici, senza chiavi).
 - **Azioni, indici, metalli e valute** da Yahoo Finance e **notizie** dai feed RSS ANSA: li aggiorna ogni 30 minuti

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Piazza Mercati</title>
+<title>Next-Step</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Piazza Mercati, tema chiaro in stile TradingView: bianco, pulito, arioso.
+/* Next-Step, tema chiaro in stile TradingView: bianco, pulito, arioso.
    Colori: fondo #F5F7FA, pannelli bianchi, bordi #E0E3EB, testo #131722, blu #2962FF, verde #089981, rosso #F23645.
    Mercati: un elenco semplice (nome, prezzo, variazione). Ogni strumento ha la sua pagina con grafico grande e notizie. */
 :root{color-scheme:light;--bg:#F5F7FA;--pn:#FFFFFF;--pn2:#F7F8FA;--ln:#E0E3EB;--ln2:#EEF0F4;--ink:#131722;--mute:#5D606B;--dim:#6A6D78;--acc:#2962FF;--accT:#2962FF;--accS:#EAF0FF;
@@ -197,6 +197,78 @@ th.n,td.n{text-align:right}
  .cmp{grid-template-columns:1fr 1fr 1fr;padding:10px}.cmp textarea{grid-column:1/3}.cmp select,.cmp input,.cmp textarea{font-size:16px;min-height:46px}.cmp textarea{height:46px}.go{min-height:46px;font-size:15px}
  .hide-s{display:none}
 }
+
+
+/* ===== Next-Step ===== */
+body{background:#fff}
+.top{border-bottom:0;box-shadow:0 1px 0 var(--ln)}
+.bar{height:64px;gap:28px}
+.brand{font-size:19px;gap:10px;letter-spacing:-.02em}
+.gsr{position:relative;flex:0 1 300px}
+.gsr input{width:100%;border:0;background:#F0F2F5;border-radius:999px;padding:10px 16px 10px 42px;font-size:15px;min-height:42px}
+.gsr input:focus{outline:none;background:#fff;box-shadow:0 0 0 2px var(--acc)}
+.gsr svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.strip{display:flex;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--ln2);background:#fff;max-width:1400px;margin:0 auto;padding:0 12px}
+.strip::-webkit-scrollbar{display:none}
+.strip a{flex:none;display:flex;align-items:center;gap:8px;padding:10px 16px;font-size:14px;border-right:1px solid var(--ln2);white-space:nowrap}
+.strip a:last-child{border-right:0}
+.strip a:hover b{color:var(--acc)}
+.strip b{font-weight:700}
+.strip .num{color:var(--ink)}
+.strip .ar{font-size:13px;font-weight:600}
+main{padding-top:36px}
+.pt h1{font-size:34px}
+.h1a{display:inline-flex;align-items:center;gap:6px}.h1a span{font-weight:500;color:var(--mute)}
+.h2{font-size:22px;letter-spacing:-.01em;margin:40px 0 16px}
+.sum{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.sum .pn{border-radius:16px;box-shadow:none}
+.feat{padding:22px 24px 14px}
+.fh{display:flex;gap:14px;align-items:center}
+.fh .lg{width:64px;height:64px;font-size:16px}
+.fn{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:600}
+.chip{font-size:12px;font-weight:700;background:#F0F2F5;border-radius:6px;padding:3px 7px;color:var(--ink)}
+.fp{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:2px}
+.fp b{font-size:32px;font-weight:700;letter-spacing:-.02em}
+.fp small{font-size:12px;color:var(--mute);text-transform:uppercase}
+.fp .c{font-size:18px;font-weight:600}
+.feat{display:flex;flex-direction:column}.fa{flex:1;height:auto;min-height:320px;margin-top:10px}
+.fa svg{display:block;width:100%;height:100%}
+.ff{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--dim);padding-top:8px}
+.ff a{color:var(--acc);font-weight:600;font-size:14px}
+.mh{font-size:20px;font-weight:700;padding:20px 22px 8px}
+#maj{padding:0 10px 10px}
+.mj{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:12px;border-radius:10px;cursor:pointer;border-bottom:1px solid var(--ln2)}
+.mj:last-child{border-bottom:0}
+.mj:hover{background:#F7F8FA}
+.mj[aria-pressed=true]{background:#F0F4FF}
+.mj .lg{width:44px;height:44px;font-size:12px}
+.mj .nm{font-weight:600;font-size:15px}
+.mj .pr{text-align:right}
+.mj .pr b{font-weight:600;font-size:15px}
+.mj .pr small{font-size:11px;color:var(--mute);margin-left:3px}
+.mj .pr div{font-size:14px;font-weight:600}
+.lg.solid{color:#fff!important}
+/* news hero */
+#v-notizie .lead{position:relative;display:block;border:0;border-radius:16px;overflow:hidden;margin:0 0 24px;min-height:360px;background:#0F1B33;color:#fff}
+#v-notizie .lead img{position:absolute;inset:0;width:100%;height:100%;min-height:0;aspect-ratio:auto;object-fit:cover;opacity:.45}
+#v-notizie .lead::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,18,40,.92) 0%,rgba(10,18,40,.6) 55%,rgba(10,18,40,.15) 100%)}
+#v-notizie .lead .tx{position:relative;z-index:1;max-width:760px;padding:48px 44px;gap:14px}
+#v-notizie .lead h3{font-size:clamp(26px,3.4vw,42px);line-height:1.12;letter-spacing:-.02em;color:#fff}
+#v-notizie .lead p{color:rgba(255,255,255,.85);font-size:17px;-webkit-line-clamp:3}
+#v-notizie .lead .meta,#v-notizie .lead .meta .s,#v-notizie .lead .meta .mono,#v-notizie .lead .tag{color:rgba(255,255,255,.85)}
+#v-notizie .lead .cta{align-self:flex-start;margin-top:6px;background:#2962FF;color:#fff;font-weight:600;padding:11px 20px;border-radius:8px;font-size:15px}
+#v-notizie .lead:hover .cta{background:#1E4BD8}
+#v-notizie .lead:hover h3{color:#fff}
+.mov{background:#0F1B33;border-color:#0F1B33;color:#fff}
+.mov .ph{border-color:rgba(255,255,255,.12);color:#fff}.mov .ph .r{color:rgba(255,255,255,.6)}
+.mov th{color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.12)}
+.mov td{border-color:rgba(255,255,255,.08);color:#fff}
+.mov tr{cursor:pointer}.mov tr:hover td{background:rgba(255,255,255,.05)}
+.mov .up{color:#4ADE80}.mov .dn{color:#FF7A85}
+.mov a{font-weight:700}
+@media(max-width:1000px){.sum{grid-template-columns:minmax(0,1fr)}.fa{flex:none;height:280px;min-height:0}}
+@media(max-width:700px){.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}.gsr{display:none}.strip a{padding:8px 12px;font-size:13px}.pt h1{font-size:26px}.feat{padding:16px}.fh .lg{width:48px;height:48px;font-size:13px}.fp b{font-size:26px}.fa{height:220px}.ff{flex-wrap:wrap}#v-notizie .lead{min-height:300px}#v-notizie .lead .tx{padding:28px 20px}#v-notizie .lead p{font-size:15px}}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 
@@ -204,18 +276,25 @@ th.n,td.n{text-align:right}
 <body>
 <div class="top">
   <div class="bar">
-    <a class="brand" href="#mercati"><i aria-hidden="true"></i>Piazza Mercati</a>
+    <a class="brand" href="#mercati"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#131722"/><path d="M6 19h5v-5h5V9h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 6.5 20 9l-3 2.5" fill="none" stroke="#22C55E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Next-Step</a>
+    <label class="gsr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="gq" placeholder="Cerca un mercato" aria-label="Cerca un mercato" autocomplete="off"></label>
     <nav aria-label="Sezioni">
       <a href="#mercati" data-v="mercati"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4v16M17 4v16"/><rect x="4.5" y="8" width="5" height="7" rx="1"/><rect x="14.5" y="6" width="5" height="9" rx="1"/></svg>Mercati</a>
-      <a href="#notizie" data-v="notizie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7 9h10M7 12.5h10M7 16h6"/></svg><span class="lbl">Macro e notizie</span><span class="lbl-s">Notizie</span></a>
+      <a href="#notizie" data-v="notizie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7 9h10M7 12.5h10M7 16h6"/></svg><span class="lbl">Notizie</span><span class="lbl-s">Notizie</span></a>
       <a href="#chat" data-v="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4.5 3.5v-3.5h0a2 2 0 0 1-1-1.7z"/></svg><span class="live" aria-hidden="true"></span>Chat live</a>
     </nav>
   </div>
+  <div class="strip" id="strip" aria-label="Prezzi principali"></div>
 </div>
 
 <main>
 <section id="v-mercati">
-  <div class="pt"><h1 tabindex="-1">Mercati</h1><p>Tocca uno strumento per aprire il suo grafico e le notizie.</p><span class="snap" id="snapm"><i></i>Caricamento…</span></div>
+  <div class="pt"><h1 tabindex="-1"><a href="#mercati" class="h1a">Riepilogo mercati<span aria-hidden="true">›</span></a></h1><span class="snap" id="snapm"><i></i>Caricamento…</span></div>
+  <div class="sum">
+    <div class="pn feat" id="feat"></div>
+    <div class="pn maj"><div class="mh">Principali</div><div id="maj" role="list"></div></div>
+  </div>
+  <h2 class="h2">Tutti i mercati</h2>
   <div class="tools">
     <div class="tabs" id="mtabs" role="group" aria-label="Categoria"></div>
     <label class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" placeholder="Cerca: oro, bitcoin, dollaro…" aria-label="Cerca uno strumento" autocomplete="off"></label>
@@ -242,15 +321,16 @@ th.n,td.n{text-align:right}
 
 
 <section id="v-notizie" hidden>
-  <div class="pt"><h1 tabindex="-1">Macro e notizie</h1><p>Le notizie che muovono i mercati, ordinate per impatto.</p><span class="snap" id="snapn"><i></i>Notizie</span></div>
+  <div class="pt"><h1 tabindex="-1">Notizie e macro</h1><p>Le notizie che muovono i mercati.</p><span class="snap" id="snapn"><i></i>Notizie</span></div>
+  <a class="lead" id="lead" target="_blank" rel="noopener"></a>
   <div class="g">
     <div class="pn c8">
-      <div class="ph">Notizie<span class="r mono" id="ncount"></span></div>
+      <div class="ph">Ultime notizie<span class="r" id="ncount"></span></div>
       <div class="flt" id="nf" role="group" aria-label="Filtra le notizie"></div>
-      <a class="lead" id="lead" target="_blank" rel="noopener"></a>
       <div id="nl"></div>
     </div>
     <div class="c4" style="display:flex;flex-direction:column;gap:16px">
+      <div class="pn mov"><div class="ph">Più in movimento oggi<span class="r">Var. %</span></div><table><thead><tr><th>Simbolo</th><th class="n">Ultimo</th><th class="n">Var.</th></tr></thead><tbody id="mov"></tbody></table></div>
       <div class="pn"><div class="ph">Prossimo evento</div><div class="ev"><div class="meta"><span class="badge b3">Alto</span><span class="mono">GIO 17/12/2026 · 14:15</span></div><div class="t">Decisione sui tassi della BCE</div><div class="note">Secondo ANSA e Morningstar è probabile un altro rialzo di 25 punti base. La Fed ha già alzato i tassi il 10 dicembre.</div></div></div>
       <div class="pn"><div class="ph">Dati macro<span class="r">Impatto</span></div><table><thead><tr><th>Indicatore</th><th class="n">Valore</th><th class="n hide-s">Periodo</th><th class="n"></th></tr></thead><tbody id="mac"></tbody></table></div>
       <div class="pn br"><div class="ph">Ultim'ora economia</div><ol id="b-eco"></ol></div>
@@ -262,10 +342,10 @@ th.n,td.n{text-align:right}
 
 <section id="v-chat" hidden>
   <div class="pt"><h1 tabindex="-1">Chat live</h1><p>La sala operativa della community: idee e operazioni in tempo reale.</p></div>
-  <div class="pn" style="max-width:640px"><div class="empty"><b>La chat si apre dentro Claude</b><p>Per ora la chat della community vive nella versione di Piazza Mercati su Claude, dove ognuno scrive con il proprio nome.</p><a class="ghost" href="https://claude.ai/artifact/3SbRxG7u4T7cnRiddu1BwX#chat" target="_blank" rel="noopener">Apri la chat live</a></div></div>
+  <div class="pn" style="max-width:640px"><div class="empty"><b>La chat si apre dentro Claude</b><p>Per ora la chat della community vive nella versione di Next-Step su Claude, dove ognuno scrive con il proprio nome.</p><a class="ghost" href="https://claude.ai/artifact/3SbRxG7u4T7cnRiddu1BwX#chat" target="_blank" rel="noopener">Apri la chat live</a></div></div>
 </section>
 </main>
-<footer class="note">Piazza Mercati · Dati informativi, non costituiscono consulenza finanziaria.</footer>
+<footer class="note">Next-Step · Dati informativi, non costituiscono consulenza finanziaria.</footer>
 <script src="data.js"></script>
 <script>
 const PM=window.PM;
@@ -307,7 +387,7 @@ function rList(fl){for(const b of $("mtabs").children)b.setAttribute("aria-press
  const blocks=cats.map(c=>{const L=A[c].filter(a=>!q||(a.n+" "+a.s+" "+CN[a.c]+" "+unit(a)).toLowerCase().includes(q));return L.length?`<div class="pn"><div class="ph">${CN[c]}<span class="r">${L.length} strumenti</span></div><div class="wh" aria-hidden="true"><span>Nome</span><span>5 giorni</span><span>Prezzo</span><span>Oggi</span></div>${L.map(row).join("")}</div>`:""}).filter(Boolean);
  const w=$("wls");w.className="wls"+(blocks.length<2?" one":"");
  w.innerHTML=blocks.join("")||`<div class="pn">${emp(`Nessun risultato per “${esc(q)}”`,"Prova con un altro nome, ad esempio oro, euro o Apple.",`<button type="button" class="ghost" data-clear>Mostra tutti</button>`)}</div>`;
- if(fl)for(const r of w.querySelectorAll(".row"))if(fl.has(r.dataset.k))r.classList.add("tk")}
+ if(fl)for(const r of w.querySelectorAll(".row"))if(fl.has(r.dataset.k))r.classList.add("tk");if(typeof rTop==="function")rTop()}
 $("mtabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mc=b.dataset.k;try{localStorage.setItem("pm-mc",mc)}catch(_){}rList()});
 $("q").addEventListener("input",()=>rList());
 $("wls").addEventListener("click",e=>{if(e.target.closest("[data-clear]")){$("q").value="";mc="tutte";rList()}});
@@ -354,7 +434,7 @@ function rNews(){for(const b of $("nf").querySelectorAll("button"))b.setAttribut
  const L=NEWS.filter(n=>(nfc==="tutte"||n.c===nfc)&&n.i>=imp).sort((a,b)=>(b.img?1:0)-(a.img?1:0)||b.i-a.i||b.ts.localeCompare(a.ts));
  $("ncount").textContent=L.length+" articoli";
  const ld=L[0]&&L[0].img?L[0]:null;$("lead").hidden=!ld;
- if(ld){$("lead").href=safe(ld.u);$("lead").innerHTML=`<img src="${ld.img}" alt=""><div class="tx"><div class="meta">${badge(ld.i)}<span class="tag">${NC[ld.c]}</span><span class="s">${esc(ld.s)}</span><span class="mono">${when(ld.ts)}</span></div><h3>${esc(ld.t)}</h3><p>${esc(ld.d)}</p></div>`}
+ if(ld){$("lead").href=safe(ld.u);$("lead").innerHTML=`<img src="${ld.img}" alt=""><div class="tx"><div class="meta">${badge(ld.i)}<span class="tag">${NC[ld.c]}</span><span class="s">${esc(ld.s)}</span><span class="mono">${when(ld.ts)}</span></div><h3>${esc(ld.t)}</h3><p>${esc(ld.d)}</p><span class="cta">Leggi l'articolo</span></div>`}
  $("nl").innerHTML=(ld?L.slice(1):L).sort((a,b)=>b.ts.localeCompare(a.ts)).map(newsItem).join("")||emp("Nessuna notizia con questi filtri","Prova un'altra categoria o un livello di impatto diverso.",`<button type="button" class="ghost" data-reset>Mostra tutte le notizie</button>`)}
 $("nl").addEventListener("click",e=>{if(e.target.closest("[data-reset]")){nfc="tutte";imp=0;rNews()}});
 $("nf").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.k)nfc=b.dataset.k;else imp=+b.dataset.i;rNews()});
@@ -380,11 +460,34 @@ function route(){const h=decodeURIComponent(location.hash.slice(1));let v=h;
  if(!V.includes(v))v="mercati";
  for(const x of V)$("v-"+x).hidden=x!==v;
  const nv=v==="sym"?"mercati":v;document.querySelectorAll(".top nav a").forEach(a=>a.dataset.v===nv?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
- document.title=v==="sym"?cur.n+" · Piazza Mercati":"Piazza Mercati";
- if(v==="mercati")rList();if(v==="sym")rSym();if(v==="chat")toEnd()}
+ document.title=v==="sym"?cur.n+" · Next-Step":"Next-Step";
+ if(v==="mercati")rList();if(v==="sym")rSym();rTop();if(v==="chat")toEnd()}
 addEventListener("hashchange",()=>{route();scrollTo(0,0);const h=document.querySelector("main section:not([hidden]) h1");if(h)h.focus({preventScroll:true})});
 
 function toEnd(){}
+/* ---------- Next-Step: riepilogo, striscia, più mossi ---------- */
+const MAJ=["FTSEMIB","SPX","BTC","XAU","EURUSD","NVDA"],STR=["FTSEMIB","SPX","BTC","ETH","XAU","XAG","EURUSD","NVDA","AAPL"];
+let fk="SPX";try{const f=localStorage.getItem("ns-fk");if(f&&byKey(f))fk=f}catch(_){}
+const solid=(a,cls)=>logo(a).replace('class="lg"',`class="lg solid${cls?" "+cls:""}"`).replace(/background:[^;]+;color:[^"]+/,`background:${CC[a.c][1]}`);
+function rStrip(){$("strip").innerHTML=STR.map(byKey).filter(Boolean).map(a=>{const v=chg(a),c=cls(v);return `<a href="#s/${esc(a.k)}"><b>${esc(a.s)}</b><span class="num">${fmt(a.p)}</span><span class="ar ${c}">${pct(v)} ${v>0.0005?"↑":v<-0.0005?"↓":""}</span></a>`}).join("")}
+function rMaj(){$("maj").innerHTML=MAJ.map(byKey).filter(Boolean).map(a=>{const v=chg(a);return `<button type="button" class="mj" role="listitem" data-fk="${esc(a.k)}" aria-pressed="${a.k===fk}">${solid(a)}<span><span class="nm">${esc(a.n)}</span><br><span class="chip">${esc(a.s)}</span></span><span class="pr"><b class="num">${fmt(a.p)}</b><small>${esc(a.u)}</small><div class="num ${cls(v)}">${pct(v)}</div></span></button>`}).join("")}
+function rFeat(){const a=byKey(fk)||byKey("SPX"),v=chg(a),c=cls(v);const f=$("feat");
+ if(!f.firstChild){f.innerHTML=`<div class="fh" id="fh"></div><div class="fa" id="fa"></div><div class="ff"><span id="fx"></span><a id="fl">Apri grafico completo ›</a></div>`;new ResizeObserver(()=>drawArea()).observe($("fa"))}
+ $("fh").innerHTML=`${solid(a)}<div><div class="fn">${esc(a.n)}<span class="chip">${esc(a.s)}</span></div><div class="fp"><b class="num">${fmt(a.p)}</b><small>${esc(a.u)}</small><span class="c num ${c}">${pct(v)}</span></div></div>`;
+ $("fl").href="#s/"+a.k;$("fx").textContent="Ultimi 5 giorni, un punto ogni ora";drawArea()}
+function drawArea(){const el=$("fa");if(!el||$("v-mercati").hidden)return;const a=byKey(fk)||byKey("SPX");const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
+ const P=a.h.slice(-120).map(b=>[b[0],b[4]]);const PR=W<520?62:78,PB=24,PT=10;let mn=Math.min(...P.map(p=>p[1])),mx=Math.max(...P.map(p=>p[1]));const pd=(mx-mn)*.08||mx*.001;mn-=pd;mx+=pd;
+ const x=i=>i/(P.length-1)*(W-PR),y=v=>PT+(1-(v-mn)/(mx-mn))*(H-PT-PB);const up=chg(a)>=0,col=up?"#089981":"#F23645";
+ const line=P.map((p,i)=>`${i?"L":"M"}${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join("");
+ let g="";for(let k=0;k<=3;k++){const v=mn+(mx-mn)*(k+.5)/4;g+=`<text x="${W-PR+10}" y="${(y(v)+4).toFixed(1)}" class="ax">${fmt(v,a.p)}</text>`}
+ let lastD="";P.forEach((p,i)=>{const d=new Date(p[0]*1000).toLocaleDateString("it-IT",{weekday:"short",day:"numeric"});if(d!==lastD&&i>3&&i<P.length-4){g+=`<text x="${x(i).toFixed(1)}" y="${H-6}" class="ax" text-anchor="middle">${esc(d)}</text>`}lastD=d});
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafico di ${esc(a.n)}, ultimi 5 giorni"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>${g}<path d="${line}L${x(P.length-1).toFixed(1)},${H-PB}L0,${H-PB}Z" fill="url(#ag)"/><path d="${line}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round"/><circle cx="${x(P.length-1).toFixed(1)}" cy="${y(P[P.length-1][1]).toFixed(1)}" r="3.5" fill="${col}"/></svg>`}
+function rMov(){const L=ALL.slice().sort((p,q)=>Math.abs(chg(q))-Math.abs(chg(p))).slice(0,7);$("mov").innerHTML=L.map(a=>{const v=chg(a);return `<tr data-k="${esc(a.k)}"><td><a href="#s/${esc(a.k)}">${esc(a.s)}</a></td><td class="n num">${fmt(a.p)}</td><td class="n num ${cls(v)}">${pct(v)}</td></tr>`}).join("")}
+function rTop(){rStrip();if(!$("v-mercati").hidden){rMaj();rFeat()}if(!$("v-notizie").hidden)rMov()}
+$("maj").addEventListener("click",e=>{const b=e.target.closest("[data-fk]");if(!b)return;fk=b.dataset.fk;try{localStorage.setItem("ns-fk",fk)}catch(_){}rMaj();rFeat()});
+$("mov").addEventListener("click",e=>{const r=e.target.closest("tr[data-k]");if(r&&!e.target.closest("a"))location.hash="#s/"+r.dataset.k});
+$("gq").addEventListener("input",()=>{if(location.hash.slice(1)!=="mercati"&&location.hash)location.hash="#mercati";$("q").value=$("gq").value;mc="tutte";rList();document.querySelector(".h2").scrollIntoView({block:"start"})});
+
 route();
 /* ---------- Dati dal vivo ---------- */
 const BN={BTC:"BTCUSDT",ETH:"ETHUSDT",SOL:"SOLUSDT",XRP:"XRPUSDT",BNB:"BNBUSDT",ADA:"ADAUSDT",DOGE:"DOGEUSDT"};
@@ -395,7 +498,7 @@ const whenAt=t=>{const d=new Date(t*1000);return d.toDateString()===new Date().t
 function setSnap(){$("snapm").innerHTML=(live?'<i style="background:var(--upC)"></i>Crypto in diretta · altri dati ':'<i></i>Dati ')+esc(whenAt(PM.at));$("snapn").innerHTML='<i></i>Aggiornate '+esc(whenAt(PM.at))}
 function rBul(){$("b-eco").innerHTML=ECO.slice(0,8).map(x=>bi(x[0],x[2],x[3])).join("");$("b-mondo").innerHTML=MONDO.slice(0,8).map(x=>bi(x.t,x.u,new Date(x.ts).toLocaleString("it-IT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"}).replace(", ","\n"))).join("")}
 function useData(){for(const a of ALL){if(live&&a.c==="crypto")continue;const o=PM.OH[YS.get(a)];if(!o||!o.h.length||o.d.length<2)continue;a.h=o.h.map(x=>x.slice());a.d=o.d.map(x=>x.slice());a.ref=a.d[a.d.length-2][4];dirty.add(a.k)}
- NEWS=PM.NEWS;ECO=PM.ECO;MONDO=PM.MONDO;rNews();rBul();setSnap();if(!$("v-sym").hidden&&cur)rSym()}
+ NEWS=PM.NEWS;ECO=PM.ECO;MONDO=PM.MONDO;rNews();rBul();setSnap();rTop();if(!$("v-sym").hidden&&cur)rSym()}
 async function reloadData(){try{const r=await fetch("data.js?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=(await r.text()).trim();const j=JSON.parse(t.slice(t.indexOf("=")+1).replace(/;\s*$/,""));if(j.at>PM.at){PM.OH=j.OH;PM.NEWS=j.NEWS;PM.ECO=j.ECO;PM.MONDO=j.MONDO;PM.at=j.at;useData()}}catch(_){}}
 const kb=k=>[Math.round(k[0]/1000),+k[1],+k[2],+k[3],+k[4]];
 async function getJ(p){for(const h of ["https://data-api.binance.vision","https://api.binance.com"]){try{const r=await fetch(h+p);if(r.ok)return await r.json()}catch(_){}}throw new Error("binance")}
@@ -413,7 +516,7 @@ function openWs(L){let ws;try{ws=new WebSocket("wss://data-stream.binance.vision
   dirty.add(a.k)};
  ws.onclose=()=>{live=false;setSnap();setTimeout(()=>openWs(L),wsWait);wsWait=Math.min(wsWait*2,60000)}}
 setInterval(()=>{if(!dirty.size||document.hidden)return;const fl=new Set(dirty);dirty.clear();
- if(!$("v-mercati").hidden&&!document.activeElement.closest?.(".row"))rList(fl);
+ if(!$("v-mercati").hidden&&!document.activeElement.closest?.(".row"))rList(fl);else rTop();
  if(!$("v-sym").hidden&&cur){if(fl.has(cur.k)){rHead();if(hov==null)drawFig()}rPeers()}},1000);
 setSnap();rBul();loadCrypto();setInterval(reloadData,5*60*1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)reloadData()});
