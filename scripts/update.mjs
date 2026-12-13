@@ -48,7 +48,8 @@ const GEO = /guerra|iran|israel|ucrain|russi|\bcina\b|trump|hormuz|nato|attacc|t
 const imp = s => /\bfed\b|\bbce\b|tassi|inflazion|guerra|hormuz|crollo|tregua|dazi|recession/i.test(s) ? 3 : /borsa|borse|spread|wall street|\boro\b|bitcoin|petrolio|pil\b/i.test(s) ? 2 : 1;
 const cand = [];
 for (const x of uniq(eco)) { const s = x.t + " " + x.d; const c = CAT.find(([, r]) => r.test(s)); if (c) cand.push({ ...x, c: c[0] }); }
-for (const x of uniq(mondo)) { const s = x.t + " " + x.d; if (GEO.test(s)) cand.push({ ...x, c: "geopolitica" }); }
+let ng = 0;
+for (const x of uniq(mondo).sort((a, b) => b.p - a.p)) { const s = x.t + " " + x.d; if (GEO.test(s) && ng < 6) { cand.push({ ...x, c: "geopolitica" }); ng++; } }
 cand.sort((a, b) => b.p - a.p);
 const meta = (html, p) => (html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${p}["'][^>]*content=["']([^"']+)`, "i")) || html.match(new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["']${p}["']`, "i")) || [])[1];
 const news = [];
@@ -56,7 +57,7 @@ for (const x of cand.slice(0, 20)) {
   const html = (await get(x.u, "text")) || "";
   const img = meta(html, "og:image");
   const s = x.t + " " + x.d;
-  news.push({ c: x.c, t: x.t, s: "ANSA", u: x.u, ts: isoRome(x.p), d: x.d, i: imp(s), ...(img && /^https:\/\//.test(img) ? { img } : {}) });
+  news.push({ c: x.c, t: x.t, s: "ANSA", u: x.u, ts: isoRome(x.p), d: x.d, i: imp(s), ...(img && /^https:\/\/.+\.(jpe?g|png|webp)(\?|$)/i.test(img) ? { img } : {}) });
   await sleep(250);
 }
 if (news.length >= 6) PM.NEWS = news;
