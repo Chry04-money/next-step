@@ -25,6 +25,14 @@ jobs:
           node-version: 22
       - name: Scarica prezzi e notizie
         run: node scripts/update.mjs
+      - name: Tieni sveglia la Chat live (Supabase mette in pausa i progetti fermi)
+        continue-on-error: true
+        run: |
+          URL=$(sed -n 's/^ *url: *"\([^"]*\)".*/\1/p' site/chat-config.js)
+          KEY=$(sed -n 's/^ *key: *"\([^"]*\)".*/\1/p' site/chat-config.js)
+          if [ -n "$URL" ] && [ -n "$KEY" ]; then
+            curl -fsS -o /dev/null -w "Chat live: HTTP %{http_code}\n" -H "apikey: $KEY" "$URL/rest/v1/messages?select=id&limit=1"
+          fi
       - name: Salva i dati una volta al giorno
         if: github.event_name == 'schedule'
         run: |

@@ -2,8 +2,8 @@
 // Regola: si prova sempre prima la rete, così prezzi e notizie sono sempre gli ultimi.
 // La copia salvata serve solo quando manca la connessione.
 // Prezzi crypto dal vivo (Binance) e foto delle notizie non passano di qui.
-const CACHE = "nextstep-v1";
-const BASE = ["./", "./index.html", "./data.js", "./manifest.webmanifest",
+const CACHE = "nextstep-v2";
+const BASE = ["./", "./index.html", "./data.js", "./chat-config.js", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {

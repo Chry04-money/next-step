@@ -278,6 +278,20 @@ main{padding-top:36px}
 @media(max-width:1000px){.sum{grid-template-columns:minmax(0,1fr)}.fa{flex:none;height:280px;min-height:0}}
 @media(max-width:700px){.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}.gsr{display:none}.strip a{padding:8px 12px;font-size:13px}.pt h1{font-size:26px}.feat{padding:16px}.fh .lg{width:48px;height:48px;font-size:13px}.fp b{font-size:26px}.fa{height:220px}.ff{flex-wrap:wrap}#v-notizie .lead{min-height:300px}#v-notizie .lead .tx{padding:28px 20px}#v-notizie .lead p{font-size:15px}}
 
+/* chat live (Supabase) */
+.hot .sy{font-family:var(--mono);color:var(--accT);font-weight:600;font-size:13px}.hot a.sy:hover{text-decoration:underline}
+.chatp{height:min(78vh,820px);min-height:460px}
+.fe .who{font-weight:600}.fe .adm{font-size:10.5px;font-weight:700;color:var(--acc);background:var(--accS);padding:1px 5px;border-radius:4px}
+.fe a.sy:hover{text-decoration:underline}
+.fe .tx a.sy{font-size:inherit}
+.fe .act button.warn{color:var(--dn)}
+.join{border-top:1px solid var(--ln);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.join label{display:flex;flex-direction:column;gap:2px}.join label span{font-size:13px;color:var(--mute)}
+.jr{display:flex;gap:8px}.jr input{flex:1;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:8px 12px;font-size:15px;min-height:42px}
+.jr input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--accS)}
+.cerr{margin:0;font-size:13px;color:var(--dn);grid-column:1/-1}.cerr:empty{display:none}
+.rules{margin:0;padding:12px 20px 14px 36px;font-size:14px;color:var(--mute);display:flex;flex-direction:column;gap:6px}
+@media(max-width:700px){.chatp{height:calc(100dvh - 150px);min-height:420px}.jr input{font-size:16px;min-height:46px}.join{padding:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 
@@ -351,11 +365,42 @@ main{padding-top:36px}
 
 <section id="v-chat" hidden>
   <div class="pt"><h1 tabindex="-1">Chat live</h1><p>La sala operativa della community: idee e operazioni in tempo reale.</p></div>
-  <div class="pn" style="max-width:640px"><div class="empty"><b>La chat si apre dentro Claude</b><p>Per ora la chat della community vive nella versione di Next-Step su Claude, dove ognuno scrive con il proprio nome.</p><a class="ghost" href="https://claude.ai/artifact/3SbRxG7u4T7cnRiddu1BwX#chat" target="_blank" rel="noopener">Apri la chat live</a></div></div>
+  <div class="g">
+    <div class="pn c8 chatp">
+      <div class="ph">Sala operativa<span class="r" id="cst">collegamento…</span></div>
+      <div class="flt" id="cf" role="group" aria-label="Stanze"></div>
+      <div class="feed" id="feed" role="log" aria-live="polite" aria-label="Messaggi della sala"></div>
+      <form class="join" id="fj" hidden>
+        <label for="jnick"><b>Scegli un nickname per scrivere</b><span>Niente email né password: il nickname resta su questo dispositivo.</span></label>
+        <div class="jr"><input type="text" id="jnick" maxlength="20" minlength="2" autocomplete="nickname" placeholder="Es. Marco_Trader" required><button class="go" type="submit" id="jbtn">Entra</button></div>
+        <p class="cerr" id="jerr" role="alert"></p>
+      </form>
+      <form class="cmp" id="f" hidden>
+        <select id="froom" aria-label="Stanza"></select>
+        <select id="fdir" aria-label="Visione"><option value="idea">IDEA</option><option value="long">LONG</option><option value="short">SHORT</option></select>
+        <input type="text" id="fasset" maxlength="12" placeholder="$TICKER" aria-label="Strumento, per esempio BTC" autocomplete="off">
+        <textarea id="ftext" maxlength="500" placeholder="Scrivi un'idea… (Invio per inviare)" aria-label="Messaggio"></textarea>
+        <button class="go" id="fbtn" type="submit" disabled>Invia</button>
+        <p class="cerr" id="ferr" role="alert"></p>
+      </form>
+    </div>
+    <div class="c4" style="display:flex;flex-direction:column;gap:16px">
+      <div class="pn"><div class="ph">La sala</div>
+        <div class="stat"><span>Online ora</span><b class="mono" id="on">—</b></div>
+        <div class="stat"><span>Messaggi oggi</span><b class="mono" id="today">—</b></div>
+        <div class="stat"><span>Sentiment (long / short)</span><b class="mono" id="sent">—</b></div>
+        <div class="stat" id="mebox" hidden><span>Scrivi come</span><b id="menick"></b></div>
+      </div>
+      <div class="pn"><div class="ph">Ticker più citati</div><table class="hot"><tbody id="hot"><tr><td class="fl">Caricamento…</td></tr></tbody></table></div>
+      <div class="pn"><div class="ph">Regole della sala</div><ul class="rules"><li>Niente insulti, link o pubblicità: il filtro li blocca.</li><li>Massimo 6 messaggi al minuto.</li><li>Un messaggio segnalato da 3 persone sparisce.</li><li>Le idee non sono consigli di investimento.</li></ul></div>
+      <p class="note">Invio per mandare, Maiusc+Invio per andare a capo. Scrivi un ticker con il dollaro, come $BTC, per collegarlo al suo grafico.</p>
+    </div>
+  </div>
 </section>
 </main>
 <footer class="note">Next-Step · Dati informativi, non costituiscono consulenza finanziaria.</footer>
 <script src="data.js"></script>
+<script src="chat-config.js"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <script>
 const PM=window.PM;
@@ -471,10 +516,114 @@ function route(){const h=decodeURIComponent(location.hash.slice(1));let v=h;
  for(const x of V)$("v-"+x).hidden=x!==v;
  const nv=v==="sym"?"mercati":v;document.querySelectorAll(".top nav a").forEach(a=>a.dataset.v===nv?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  document.title=v==="sym"?cur.n+" · Next-Step":"Next-Step";
- if(v==="mercati")rList();if(v==="sym")rSym();rTop();if(v==="chat")toEnd()}
+ if(v==="mercati")rList();if(v==="sym")rSym();rTop();if(v==="chat"){startChat();toEnd()}}
 addEventListener("hashchange",()=>{route();scrollTo(0,0);const h=document.querySelector("main section:not([hidden]) h1");if(h)h.focus({preventScroll:true})});
 
-function toEnd(){}
+/* ---------- Chat live (Supabase: messaggi in tempo reale) ---------- */
+const RM=[["tutte","Tutte"],["generale","Generale"],["crypto","Crypto"],["metalli","Metalli"],["forex","Valute"],["azioni","Azioni"],["macro","Macro"]];
+const RMN=Object.fromEntries(RM),DIRS={long:["LONG","up"],short:["SHORT","dn"]};
+const CFG=window.NS_CHAT||{};
+let sb=null,me=null,myNick="",isAdm=false,cLoaded=false,cStarted=false,croom="tutte";
+const MS=new Map(),LK=new Map(),NK={},ADM=new Set(),REP=new Set();let armed=null;
+try{const r=localStorage.getItem("ns-room");if(r&&RMN[r])croom=r}catch(_){}
+$("cf").innerHTML=RM.map(([k,n])=>`<button type="button" data-c="${k}">${n}</button>`).join("");
+$("froom").innerHTML=RM.slice(1).map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
+const dayl=ts=>{const d=new Date(ts),n=new Date();const a=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();return d.getTime()>=a?"Oggi":d.getTime()>=a-864e5?"Ieri":d.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})};
+const nearEnd=()=>{const m=$("feed");return m.scrollHeight-m.scrollTop-m.clientHeight<80};
+function toEnd(){const m=$("feed");m.scrollTop=m.scrollHeight}
+const tkKey=t=>{const k=String(t||"").replace(/[^A-Z0-9]/gi,"");return k&&byKey(k)?byKey(k).k:null};
+const tkHtml=t=>{const k=tkKey(t);return k?`<a class="sy" href="#s/${esc(k)}">$${esc(t)}</a>`:`<span class="sy">$${esc(t)}</span>`};
+const bodyHtml=s=>esc(s).replace(/\$([A-Za-z][A-Za-z0-9.\/]{0,11})/g,(m,t)=>{const k=tkKey(t);return k?`<a class="sy" href="#s/${esc(k)}">$${t.toUpperCase()}</a>`:`<span class="sy">$${t.toUpperCase()}</span>`});
+function cStat(h){$("cst").innerHTML=h}
+function rSide(){const L=[...MS.values()];const n=new Date();const a=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();
+ $("today").textContent=cLoaded?L.filter(p=>Date.parse(p.created_at)>=a).length:"—";
+ const u=L.filter(p=>p.dir==="long").length,d=L.filter(p=>p.dir==="short").length;
+ $("sent").innerHTML=u+d?`<span class="up">${Math.round(u/(u+d)*100)}%</span> / <span class="dn">${Math.round(d/(u+d)*100)}%</span>`:"—";
+ const cnt={};for(const p of L)if(p.ticker)cnt[p.ticker]=(cnt[p.ticker]||0)+1;const top=Object.entries(cnt).sort((x,y)=>y[1]-x[1]).slice(0,6);
+ $("hot").innerHTML=top.length?top.map(([k,v])=>`<tr style="cursor:default"><td>${tkHtml(k)}</td><td class="n num">${v}</td></tr>`).join(""):`<tr style="cursor:default"><td class="fl">${cLoaded||!CFG.url?"Ancora nessun ticker citato.":"Caricamento…"}</td></tr>`;
+ $("mebox").hidden=!myNick;$("menick").textContent=myNick}
+function rChat(){if(!$("feed"))return;for(const b of $("cf").children)b.setAttribute("aria-pressed",b.dataset.c===croom);
+ const stick=nearEnd();const L=[...MS.values()].filter(p=>croom==="tutte"||p.room===croom).sort((x,y)=>x.id-y.id);let last="";
+ if(!cStarted||!CFG.url){$("feed").innerHTML=emp("La chat sta per aprire","Stiamo preparando la sala operativa: torna tra poco.");rSide();return}
+ if(!cLoaded){$("feed").innerHTML=`<div class="sk" aria-label="Caricamento"><i></i><i></i><i></i><i></i></div>`;rSide();return}
+ $("feed").innerHTML=L.length?L.map(p=>{const d=dayl(p.created_at);const mine=me&&p.uid===me;const lk=LK.get(p.id)||new Set();const liked=me&&lk.has(me);const dr=DIRS[p.dir];
+  let h="";if(d!==last){h=`<div class="day">${esc(d)}</div>`;last=d}
+  const ar=armed===p.id;
+  return h+`<div class="fe${mine?" me":""}"><time class="mono">${new Date(p.created_at).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})}</time><div><div class="l1"><span class="who">${esc(NK[p.uid]||"Utente")}</span>${ADM.has(p.uid)?`<span class="adm">ADMIN</span>`:""}${dr?`<span class="dir ${dr[1]}">${dr[0]}</span>`:""}${p.ticker?tkHtml(p.ticker):""}${croom==="tutte"?`<span class="tag">${esc(RMN[p.room]||p.room)}</span>`:""}<span class="act">`+
+  `<button type="button" data-like="${p.id}" aria-pressed="${!!liked}" aria-label="Mi piace, ${lk.size}"${me?"":" disabled"}>♥ ${lk.size||""}</button>`+
+  (me&&!mine?`<button type="button" data-rep="${p.id}"${REP.has(p.id)?" disabled":""}>${REP.has(p.id)?"Segnalato":"Segnala"}</button>`:"")+
+  (mine||isAdm?`<button type="button" data-del="${p.id}" class="${ar?"warn":""}">${ar?"Conferma":"Elimina"}</button>`:"")+
+  (isAdm&&!mine?`<button type="button" data-ban="${esc(p.uid)}" class="warn">Blocca</button>`:"")+
+  `</span></div><div class="tx">${bodyHtml(p.body)}</div></div></div>`}).join(""):emp(croom==="tutte"?"Ancora nessun messaggio":"Nessun messaggio in "+esc(RMN[croom]),"Rompi il ghiaccio: condividi un'idea o un'operazione.",`<button type="button" class="ghost" data-write>Scrivi il primo</button>`);
+ if(stick)toEnd();rSide()}
+const ERR={TROPPI_MESSAGGI:"Stai scrivendo troppo veloce: aspetta un minuto.",DUPLICATO:"Hai già mandato questo messaggio.",NO_LINK:"I link non sono ammessi nella chat.",LINGUAGGIO:"Messaggio bloccato dal filtro: niente insulti o parolacce."};
+const errMsg=e=>{const m=(e&&(e.message||e.msg))||"";for(const k in ERR)if(m.includes(k))return ERR[k];if(/row-level security/i.test(m))return "Non puoi scrivere in questa chat.";if(/fetch|network/i.test(m))return "Connessione assente: riprova.";return "Qualcosa non ha funzionato: riprova."};
+function rForm(){const ready=sb&&cLoaded;$("fj").hidden=!ready||!!myNick;$("f").hidden=!ready||!myNick;okBtn()}
+const ta=$("ftext");
+const okBtn=()=>{$("fbtn").disabled=!sb||!myNick||!ta.value.trim()};
+ta.addEventListener("input",()=>{okBtn();$("ferr").textContent="";try{localStorage.setItem("ns-draft",ta.value)}catch(_){}});
+ta.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("f").requestSubmit()}});
+try{const d=localStorage.getItem("ns-draft");if(d)ta.value=d}catch(_){}
+async function nicks(ids){ids=[...new Set(ids)].filter(i=>i&&!(i in NK));if(!ids.length)return;
+ const {data}=await sb.from("profiles").select("id,nick").in("id",ids);for(const r of data||[])NK[r.id]=r.nick}
+function addLike(r){if(!LK.has(r.msg_id))LK.set(r.msg_id,new Set());LK.get(r.msg_id).add(r.uid)}
+function loadLib(){return new Promise((ok,ko)=>{if(window.supabase)return ok();const s=document.createElement("script");s.src="vendor/supabase.js";s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+async function startChat(){if(cStarted)return;cStarted=true;
+ if(!CFG.url||!CFG.key){cStat("in arrivo");rChat();return}
+ rChat();
+ try{await loadLib();sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:"ns-chat-auth"}})}catch(_){cStat("non raggiungibile");return}
+ try{const {data}=await sb.auth.getSession();me=data.session?.user?.id||null;
+  if(me){const {data:p}=await sb.from("profiles").select("nick,banned").eq("id",me).maybeSingle();if(p){myNick=p.nick;NK[me]=p.nick}
+   const {data:a}=await sb.rpc("is_admin");isAdm=!!a}
+  const {data:ad}=await sb.rpc("admin_ids");for(const r of ad||[])ADM.add(typeof r==="string"?r:r.admin_ids)}catch(_){}
+ await loadMsgs();
+ const ch=sb.channel("sala",{config:{presence:{key:me||"v"+Math.random().toString(36).slice(2,10)}}});
+ ch.on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},async x=>{const p=x.new;await nicks([p.uid]).catch(()=>{});MS.set(p.id,p);trim();rChat();if(p.uid===me)toEnd()})
+  .on("postgres_changes",{event:"DELETE",schema:"public",table:"messages"},x=>{MS.delete(x.old.id);LK.delete(x.old.id);rChat()})
+  .on("postgres_changes",{event:"INSERT",schema:"public",table:"likes"},x=>{addLike(x.new);rChat()})
+  .on("postgres_changes",{event:"DELETE",schema:"public",table:"likes"},x=>{LK.get(x.old.msg_id)?.delete(x.old.uid);rChat()})
+  .on("presence",{event:"sync"},()=>{$("on").textContent=String(Object.keys(ch.presenceState()).length)})
+  .subscribe(async s=>{if(s==="SUBSCRIBED"){cStat('<span class="up">● in diretta</span>');try{await ch.track({t:Date.now()})}catch(_){}
+   if(cLoaded&&wasDown)loadMsgs();wasDown=false}
+   else if(s==="CHANNEL_ERROR"||s==="TIMED_OUT"||s==="CLOSED"){wasDown=true;cStat("riconnessione…")}})}
+let wasDown=false;
+function trim(){if(MS.size>300){const ids=[...MS.keys()].sort((a,b)=>a-b);for(const id of ids.slice(0,MS.size-300)){MS.delete(id);LK.delete(id)}}}
+async function loadMsgs(){try{const {data,error}=await sb.from("messages").select("id,uid,room,dir,ticker,body,created_at").order("id",{ascending:false}).limit(200);if(error)throw error;
+  MS.clear();LK.clear();for(const p of data)MS.set(p.id,p);
+  if(data.length){const min=Math.min(...data.map(p=>p.id));const {data:l}=await sb.from("likes").select("msg_id,uid").gte("msg_id",min);for(const r of l||[])addLike(r)}
+  await nicks(data.map(p=>p.uid));cLoaded=true;rChat();rForm();toEnd()}
+ catch(e){cLoaded=true;cStat("errore di collegamento");rChat()}}
+$("cf").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;croom=b.dataset.c;try{localStorage.setItem("ns-room",croom)}catch(_){}if(croom!=="tutte")$("froom").value=croom;rChat();toEnd()});
+$("fj").addEventListener("submit",async e=>{e.preventDefault();const nick=$("jnick").value.trim().replace(/\s+/g," ");$("jerr").textContent="";
+ if(!/^[A-Za-z0-9À-ÖØ-öø-ÿ _.-]{2,20}$/.test(nick)){$("jerr").textContent="Da 2 a 20 caratteri: lettere, numeri, spazio, punto, trattino.";return}
+ $("jbtn").disabled=true;
+ try{if(!me){const {data,error}=await sb.auth.signInAnonymously();if(error)throw error;me=data.user.id}
+  const {error}=await sb.from("profiles").insert({id:me,nick});
+  if(error){if(error.code==="23505"){if(/pkey/.test(error.message||"")){const {data:p}=await sb.from("profiles").select("nick").eq("id",me).maybeSingle();if(p){myNick=p.nick;NK[me]=p.nick}}else{$("jerr").textContent="Questo nickname è già usato: scegline un altro.";return}}else throw error}
+  else{myNick=nick;NK[me]=nick}
+  rForm();rChat();ta.focus()}
+ catch(err){$("jerr").textContent=/anonymous/i.test(err.message||"")?"Gli accessi sono momentaneamente chiusi: riprova più tardi.":/rate|too many/i.test(err.message||"")?"Troppi tentativi da questa rete: riprova tra un po'.":"Non è stato possibile entrare: riprova."}
+ finally{$("jbtn").disabled=false}});
+$("f").addEventListener("submit",async e=>{e.preventDefault();if(!sb||!myNick)return;let body=ta.value.trim();if(!body)return;
+ let tk=$("fasset").value.trim().toUpperCase().replace(/^\$/,"").replace(/[^A-Z0-9.\/]/g,"").slice(0,12);
+ if(!tk){const m=body.match(/\$([A-Za-z][A-Za-z0-9.\/]{0,11})/);if(m)tk=m[1].toUpperCase()}
+ $("fbtn").disabled=true;$("ferr").textContent="";
+ const {error}=await sb.from("messages").insert({room:$("froom").value,dir:$("fdir").value,ticker:tk,body});
+ if(error){$("ferr").textContent=errMsg(error);okBtn();return}
+ ta.value="";$("fasset").value="";$("fdir").value="idea";try{localStorage.removeItem("ns-draft")}catch(_){}okBtn();toEnd()});
+$("feed").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.write!=null){if(croom!=="tutte")$("froom").value=croom;(myNick?ta:$("jnick")).focus();return}
+ if(!sb||!me)return;
+ if(b.dataset.del){const id=+b.dataset.del;if(armed!==id){armed=id;rChat();setTimeout(()=>{if(armed===id){armed=null;rChat()}},4000);return}
+  armed=null;const {error}=await sb.from("messages").delete().eq("id",id);if(!error){MS.delete(id);rChat()}return}
+ if(b.dataset.rep){const id=+b.dataset.rep;const {error}=await sb.from("reports").insert({msg_id:id});if(!error||error.code==="23505"){REP.add(id);rChat()}return}
+ if(b.dataset.ban){const {error}=await sb.rpc("ban_user",{target:b.dataset.ban});if(!error){for(const [id,p] of MS)if(p.uid===b.dataset.ban)MS.delete(id);rChat()}return}
+ if(b.dataset.like){const id=+b.dataset.like;const lk=LK.get(id)||new Set();
+  if(lk.has(me)){lk.delete(me);LK.set(id,lk);rChat();await sb.from("likes").delete().eq("msg_id",id).eq("uid",me)}
+  else{lk.add(me);LK.set(id,lk);rChat();await sb.from("likes").insert({msg_id:id})}}});
+$("froom").value=croom==="tutte"?"generale":croom;
+setInterval(()=>{if(!$("v-chat").hidden&&cLoaded)rChat()},60000);
+rChat();
 /* ---------- Next-Step: riepilogo, striscia, più mossi ---------- */
 const MAJ=["FTSEMIB","SPX","BTC","XAU","EURUSD","NVDA"],STR=["FTSEMIB","SPX","BTC","ETH","XAU","XAG","EURUSD","NVDA","AAPL"];
 let fk="SPX";try{const f=localStorage.getItem("ns-fk");if(f&&byKey(f))fk=f}catch(_){}
